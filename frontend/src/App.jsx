@@ -1,0 +1,18 @@
+import { Routes, Route } from "react-router";
+import Layout from "./componentes/Layout";
+import ListaEventos from "./paginas/ListaEventos";
+import DetalleEvento from "./paginas/DetalleEvento";
+import NoEncontrada from "./paginas/NoEncontrada";
+
+export default function App() {
+ return (
+ <Routes>
+   <Route element={<Layout />}>
+    <Route index element={<ListaEventos />} />
+    <Route path="eventos/:id" element={<DetalleEvento />} />
+    <Route path="*" element={<NoEncontrada />} />
+   </Route>
+ </Routes>
+
+ );
+}

@@ -15,6 +15,9 @@ class EventoSerializer(serializers.ModelSerializer):
     def validate_cupo(self, valor):
         if valor < 1:
             raise serializers.ValidationError("El cupo debe ser al menos 1")
+
+        if valor < len(obj.inscripciones.all())
+           raise serializers.ValidationError("El cupo no puede ser menor a la cantidad de inscritos")
         return valor
 
 class AsistenteSerializer(serializers.ModelSerializer):

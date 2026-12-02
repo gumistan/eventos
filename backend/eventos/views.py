@@ -12,7 +12,7 @@ class EventoViewSet(viewsets.ModelViewSet):
     serializer_class = EventoSerializer
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     filterset_fields = {
-        "lugar": ["exact"],
+        "lugar": ["exact", "icontains"],
         "fecha": ["date__gte", "date__lte"],
     }
     search_fields = ["nombre", "descripcion"]
