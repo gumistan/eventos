@@ -8,7 +8,8 @@ export default function App() {
  return (
  <Routes>
    <Route element={<Layout />}>
-    <Route index element={<ListaEventos />} />
+    <Route index element={<Navigate to="/eventos" replace />} />
+    <Route path="eventos" element={<ListaEventos />} />
     <Route path="eventos/:id" element={<DetalleEvento />} />
     <Route path="*" element={<NoEncontrada />} />
    </Route>

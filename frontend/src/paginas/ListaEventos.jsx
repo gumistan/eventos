@@ -9,8 +9,8 @@ export default function ListaEventos() {
 
   const search = params.get("search") ?? "";
   const page = Number(params.get("page") ?? 1);
-  const lugar = params.get("lugar") ?? "";
-  const ordering = params.get("ordering") ?? ""
+  const lugar = params.get("lugar__icontains") ?? "";
+  const ordering = params.get("ordering") ?? "fecha"
   const desde = params.get("fecha__date__gte") ?? "";
   const hasta = params.get("fecha__date__lte") ?? "";
 
@@ -42,23 +42,70 @@ export default function ListaEventos() {
         />
 
         <input
-         type="search"
-         />
+          type="search"
+          placeholder="Filtrar por lugar"
+          value={lugar}
+          onChange={(e) => cambiar("lugar__icontains", e.target.value)}
+        />
 
+        <select value={ordering || "fecha"} onChange={(e) => cambiar("ordering", e.target.value)}>
+          <option value="fecha">Más proximos</option>
+          <option value="-fecha">Más lejanos</option>
+          <option value="cupo">Menor cupo</option>
+          <option value="-cupo">Mayor cupo</option>
+        </select>
 
+        <label>
+          Desde
+          <input type="date" value={desde}
+            onChange={(e) => cambiar("fecha__date__gte", e.target.value)} />
+        </label>
+
+        <label>
+          Hasta
+          <input type="date" value={hasta}
+            onChange={(e) => cambiar("fecha__date__lte", e.target.value)} />
+        </label>
       </div>
 
+      {cargando && <p>Cargando... el servidor puede estar despertando.</p>}
+      {error && <p>No se pudo cargar la lista.</p>}
+      {datos && datos.results.length === 0 && <p>Nada coincide con tu búsqueda.</p>}
 
+      <div className="lista">
+        {datos?.results.map((ev) => (
+          <article key={ev.id}>
+            <h2>{ev.nombre}</h2>
+            <p>
+              {ev.lugar} ·{" "}
+              {new Date(ev.fecha).toLocaleString("es-CO", {
+                day: "numeric",
+                month: "short",
+                hour: "numeric",
+                minute: "2-digit",
+              })}{" "}
+
+              · {ev.cupos_disponibles}{" "}
+              {ev.cupos_disponibles === 1 ? "cupo disponible" : "cupos disponibles"}
+            </p>
+
+            <Link to={`/eventos/${ev.id}`}>Ver</Link>
+          </article>
+        ))}
+      </div>
+
+      {datos && (
+        <footer className="paginacion">
+          <span>{datos.count} eventos</span>
+          <button disabled={!datos.previous}
+            onClick={() => cambiar("page", String(page - 1))}>Anterior</button>
+          <span>Página {page} de {totalPaginas}</span>
+          <button disabled={!datos.next}
+            onClick={() => cambiar("page", String(page + 1))}>Siguiente</button>
+        </footer>
+      )}
 
     </section>
   );
 }
-
-
-
-
-
-
-
-
 
