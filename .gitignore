@@ -8,3 +8,8 @@ staticfiles/
 .DS_Store
 .vscode/
 .idea/
+node_modules/
+dist/
+.env.*
+!.env.example
+*.local
