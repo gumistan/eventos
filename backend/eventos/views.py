@@ -3,6 +3,9 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from django_filters.rest_framework import DjangoFilterBackend
 from django.db.models import ProtectedError
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
+
 
 from .models import Evento, Asistente, Inscripcion
 from .serializers import EventoSerializer, AsistenteSerializer, InscripcionSerializer
@@ -81,3 +84,10 @@ class InscripcionViewSet(viewsets.ModelViewSet):
         inscripcion.asistio = True
         inscripcion.save(update_fields=["asistio"])
         return Response(self.get_serializer(inscripcion).data)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def yo(request):
+    u = request.user
+    return Response({"nombre": u.first_name or u.email, "correo": u.email})
