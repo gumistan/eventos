@@ -10,7 +10,7 @@ export function SesionProvider({ children }) {
 
     useEffect(() => {
 
-        return onAuthStateChange(auth, (u) => {
+        return onAuthStateChanged(auth, (u) => {
             setUsuario(u);
             setCargando(false);
         })
