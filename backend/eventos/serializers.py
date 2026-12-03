@@ -28,10 +28,16 @@ class AsistenteSerializer(serializers.ModelSerializer):
 class InscripcionSerializer(serializers.ModelSerializer):
     evento_nombre = serializers.CharField(source="evento.nombre", read_only=True)
     asistente_nombre = serializers.CharField(source="asistente.nombre", read_only=True)
+    asistente_correo = serializers.CharField(source="asistente.correo", read_only=True)
+    asistente_programa = serializers.CharField(source="asistente.programa", read_only=True)
 
     class Meta:
         model = Inscripcion
-        fields = ["id", "evento", "evento_nombre", "asistente", "asistente_nombre", "fecha_inscripcion", "asistio"]
+        fields = [
+            "id", "evento", "evento_nombre",
+            "asistente", "asistente_nombre", "asistente_correo", "asistente_programa",
+            "fecha_inscripcion", "asistio",
+            ]
         read_only_fields = ["fecha_inscripcion", "asistio"]
 
     def validate_evento(self, valor):

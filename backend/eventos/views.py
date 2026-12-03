@@ -22,9 +22,14 @@ class EventoViewSet(viewsets.ModelViewSet):
     @action(detail=True)
     def inscritos(self, request, pk=None):
         evento = self.get_object()
-        asistentes = Asistente.objects.filter(inscripciones__evento=evento).order_by("nombre")
-        pagina = self.paginate_queryset(asistentes)
-        serializer = AsistenteSerializer(pagina, many=True)
+        inscripciones = (
+            Inscripcion.objects.filter(evento=evento)
+            .select_related("asistente", "evento")
+            .order_by("asistente__nombre")
+        )
+
+        pagina = self.paginate_queryset(inscripciones)
+        serializer = InscripcionSerializer(pagina, many=True)
         return self.get_paginated_response(serializer.data)
 
     def destroy(self, request, *args, **kwargs):

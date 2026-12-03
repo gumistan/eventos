@@ -13,6 +13,7 @@ export default function ListaEventos() {
   const ordering = params.get("ordering") ?? "fecha"
   const desde = params.get("fecha__date__gte") ?? "";
   const hasta = params.get("fecha__date__lte") ?? "";
+  const hayFiltros = search || lugar || desde || hasta;
 
   function cambiar(clave, valor) {
     const nuevos = new URLSearchParams(params);
@@ -70,7 +71,9 @@ export default function ListaEventos() {
 
       {cargando && <p>Cargando... el servidor puede estar despertando.</p>}
       {error && <p>No se pudo cargar la lista.</p>}
-      {datos && datos.results.length === 0 && <p>Nada coincide con tu búsqueda.</p>}
+      {datos && datos.results.length === 0 && (
+        <p>{hayFiltros ? "Nada coincide con tu búsqueda." : "Todavía no hay eventos."}</p>
+      )}
 
       <div className="lista">
         {datos?.results.map((ev) => (

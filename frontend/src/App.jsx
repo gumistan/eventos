@@ -11,6 +11,7 @@ export default function App() {
     <Route index element={<Navigate to="/eventos" replace />} />
     <Route path="eventos" element={<ListaEventos />} />
     <Route path="eventos/:id" element={<DetalleEvento />} />
+    <Route path="eventos/:id/inscritos" element={<InscritosEvento />} />
     <Route path="*" element={<NoEncontrada />} />
    </Route>
  </Routes>
