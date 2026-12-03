@@ -35,6 +35,8 @@ export default function InscritosEvento() {
 
     if (!datos) return null;
 
+    const totalPaginas = Math.max(1, Math.ceil(datos.count / 10));
+
     return (
         <section>
             <Link to={`/eventos/${id}`}>← Volver al evento</Link>
