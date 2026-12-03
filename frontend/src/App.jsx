@@ -1,7 +1,8 @@
-import { Routes, Route } from "react-router";
+import { Routes, Route, Navigate } from "react-router";
 import Layout from "./componentes/Layout";
 import ListaEventos from "./paginas/ListaEventos";
 import DetalleEvento from "./paginas/DetalleEvento";
+import InscritosEvento from "./paginas/InscritosEvento";
 import NoEncontrada from "./paginas/NoEncontrada";
 
 export default function App() {

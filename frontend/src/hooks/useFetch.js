@@ -4,6 +4,7 @@ export default function useFetch(url) {
     const [datos, setDatos] = useState(null);
     const [cargando, setCargando] = useState(false);
     const [error, setError] = useState(null);
+    const [intento, setIntento] = useState(0);
 
 
     useEffect(() => {
@@ -29,9 +30,14 @@ export default function useFetch(url) {
         cargar();
         return () => control.abort();
 
-    }, [url]);
+    }, [url, intento]);
 
 
-    return { datos, cargando, error };
+    return { 
+        datos, 
+        cargando, 
+        error,
+        reintentar: () => setIntento((n) => n + 1),
+    };
 
 }

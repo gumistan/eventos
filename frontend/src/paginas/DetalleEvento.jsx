@@ -9,7 +9,7 @@ export default function DetalleEvento() {
   const ubicacion = useLocation();
   const hayAtras = ubicacion.key !== "default";
   const navegar = useNavigate();
-  const { datos: evento, cargando, error } = useFetch(`${API}/eventos/${id}/`);
+  const { datos: evento, cargando, error, reintentar } = useFetch(`${API}/eventos/${id}/`);
 
   if (cargando) return <p>Cargando...el servidor puede estar despertado.</p>;
 
@@ -22,7 +22,13 @@ export default function DetalleEvento() {
     );
   }
 
-  if (error) return <p>No se pudo cargar el evento. </p>;
+  if (error) return (
+    <>
+      <p>No se pudo cargar el evento.</p>
+      <button onClick={reintentar}>Reintentar</button>
+    </>
+  );
+
   if (!evento) return null;
 
   return (

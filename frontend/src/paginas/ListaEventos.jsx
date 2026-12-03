@@ -24,7 +24,7 @@ export default function ListaEventos() {
     setParams(nuevos, { replace: true });
   }
 
-  const { datos, cargando, error } = useFetch(
+  const { datos, cargando, error, reintentar } = useFetch(
     `${API}/eventos/?${params.toString()}`
   );
 
@@ -70,7 +70,12 @@ export default function ListaEventos() {
       </div>
 
       {cargando && <p>Cargando... el servidor puede estar despertando.</p>}
-      {error && <p>No se pudo cargar la lista.</p>}
+      {error && (
+        <>
+          <p>No se pudo cargar la lista.</p>
+          <button onClick={reintentar}>Reintentar</button>
+        </>
+      )}
       {datos && datos.results.length === 0 && (
         <p>{hayFiltros ? "Nada coincide con tu búsqueda." : "Todavía no hay eventos."}</p>
       )}

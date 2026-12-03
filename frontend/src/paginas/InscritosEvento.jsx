@@ -5,7 +5,7 @@ const API = import.meta.env.VITE_API_URL;
 
 export default function InscritosEvento() {
     const { id } = useParams();
-    const { datos, cargando, error } = useFetch(`${API}/eventos/${id}/inscritos/`);
+    const { datos, cargando, error, reintentar } = useFetch(`${API}/eventos/${id}/inscritos/`);
     const { datos: evento } = useFetch(`${API}/eventos/${id}/`);
     const [params, setParams] = useSearchParams();
     const page = Number(params.get("page") ?? 1);
@@ -26,7 +26,13 @@ export default function InscritosEvento() {
         );
     }
 
-    if (error) return <p>No se pudo cargar la lista de inscritos.</p>;
+    if (error) return (
+        <>
+            <p>No se pudo cargar la lista de inscritos.</p>
+            <button onClick={reintentar}>Reintentar</button>
+        </>
+    );
+
     if (!datos) return null;
 
     return (
